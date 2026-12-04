@@ -28,7 +28,7 @@ front-end Python orchestre l'ensemble.
 ## Installation
 
 ```powershell
-cd C:\Users\Elio\HvKdFusion
+cd $env:USERPROFILE\HvKdFusion
 python hvkdfusion.py setup
 ```
 
@@ -143,7 +143,7 @@ n'exige ni `LiveCloudKdSdkPublic.h` ni `LiveCloudKdSdk.lib`. Il attend seulement
 une disposition de dossiers. Préparer puis compiler (VS 2022/2026, SDK 10.0.26100) :
 
 ```powershell
-$m2 = "C:\Users\Elio\Downloads\LiveCloudKd-master2\LiveCloudKd-master"
+$m2 = "$env:USERPROFILE\Downloads\LiveCloudKd-master2\LiveCloudKd-master"
 Copy-Item "$m2\LiveCloudKdSdk\public" "$m2\public" -Recurse -Force    # includes
 New-Item -ItemType Directory -Force "$m2\files" | Out-Null
 Copy-Item "$m2\LiveCloudKdSdk\files\hvlib.lib" "$m2\files\" -Force    # lib liée
@@ -333,8 +333,8 @@ l'ordre leechcore → vmm → memprocfs, via la `.sln` (pour que `$(SolutionDir)
 soit correct). Toolset v143, SDK 10.0.26100.
 
 ```powershell
-$mp = "C:\Users\Elio\Downloads\MemProcFS-master\MemProcFS-master"
-$lc = "C:\Users\Elio\Downloads\LeechCore-master\LeechCore-master"
+$mp = "$env:USERPROFILE\Downloads\MemProcFS-master\MemProcFS-master"
+$lc = "$env:USERPROFILE\Downloads\LeechCore-master\LeechCore-master"
 New-Item -ItemType Junction -Path (Join-Path (Split-Path $mp) LeechCore) -Target $lc   # ..\LeechCore
 foreach ($t in 'leechcore','vmm','memprocfs') {
   msbuild "$mp\MemProcFS.sln" /t:$t /p:Configuration=Release /p:Platform=x64 /p:SpectreMitigation=false
@@ -348,7 +348,7 @@ Plugin **leechcore_device_hvmm.dll** (device `hvmm`) : son projet (dans
 appelle `CharUtil_WtoU`, non exporté par `leechcore.lib`) :
 
 ```powershell
-$m2 = "C:\Users\Elio\Downloads\LiveCloudKd-master2\LiveCloudKd-master"
+$m2 = "$env:USERPROFILE\Downloads\LiveCloudKd-master2\LiveCloudKd-master"
 New-Item -ItemType Junction -Path "$m2\LeechCore" -Target $lc | Out-Null
 New-Item -ItemType Directory -Force "$m2\hvlib\hvlib\include\public","$m2\files" | Out-Null
 Copy-Item "$m2\LiveCloudKdSdk\public\*" "$m2\hvlib\hvlib\include\public\" -Recurse -Force
